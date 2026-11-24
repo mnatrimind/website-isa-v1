@@ -36,7 +36,7 @@ export default function HelpAndSupport() {
             <div className="max-w-3xl mx-auto text-center entrance">
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent mb-4">Central de ajuda</p>
               <h1 className="font-heading text-4xl md:text-5xl font-bold tracking-tight text-primary">Como podemos ajudar?</h1>
-              <p className="mt-5 text-lg leading-relaxed text-secondary max-w-2xl mx-auto">Encontre respostas rápidas e aprenda a tirar o máximo do Isa Concilia, do primeiro acesso à conciliação finalizada.</p>
+              <p className="mt-5 text-lg leading-relaxed text-secondary max-w-2xl mx-auto">Encontre respostas rápidas e aprenda a tirar o máximo do ISAConcilia, do primeiro acesso à conciliação finalizada.</p>
               <label className="mt-9 flex items-center gap-3 max-w-2xl mx-auto rounded-[8px] border border-border bg-white px-5 py-4 shadow-[0_8px_24px_rgba(15,23,42,0.06)] text-left focus-within:border-accent focus-within:ring-4 focus-within:ring-accent/10">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" className="shrink-0 text-muted"><circle cx="8.75" cy="8.75" r="5.75" stroke="currentColor" strokeWidth="1.5" /><path d="m13 13 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
                 <input value={query} onChange={event => setQuery(event.target.value)} type="search" placeholder="Busque por uma dúvida ou tarefa..." aria-label="Buscar na central de ajuda" className="w-full bg-transparent text-sm text-primary outline-none placeholder:text-muted" />

@@ -1,7 +1,7 @@
 'use client'
 
 const WA_NUMBER = '5548991475549'
-const WA_MESSAGE = 'Olá! Gostaria de saber mais sobre o ISA Concilia.'
+const WA_MESSAGE = 'Olá! Gostaria de saber mais sobre o ISAConcilia.'
 
 export default function WhatsAppButton() {
   const href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`

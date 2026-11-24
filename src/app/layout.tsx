@@ -5,7 +5,7 @@ import WhatsAppButton from '@/components/ui/WhatsAppButton'
 import MarketingConsent from '@/components/ui/MarketingConsent'
 
 export const metadata: Metadata = {
-  title: 'ISA Concilia | Conciliação contábil com IA',
+  title: 'ISAConcilia | Conciliação contábil com IA',
   description: 'Automatize sua conciliação contábil com Inteligência Artificial. Mais velocidade, menos erros e escala real para o seu escritório.',
   icons: {
     icon: '/favicon.ico',

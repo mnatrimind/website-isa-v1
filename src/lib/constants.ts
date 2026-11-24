@@ -1,5 +1,5 @@
 export const SITE = {
-  name: 'ISA Concilia',
+  name: 'ISAConcilia',
   tagline: 'Conciliação contábil com IA',
 }
 

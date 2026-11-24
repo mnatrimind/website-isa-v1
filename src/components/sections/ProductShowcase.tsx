@@ -26,7 +26,7 @@ export default function ProductShowcase() {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-2">
             <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-3">Solução</p>
-            <h2 className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-primary mb-4">Descubra o ISA Concilia</h2>
+            <h2 className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-primary mb-4">Descubra o ISAConcilia</h2>
             <p className="text-secondary leading-relaxed mb-8">A plataforma que automatiza a conciliação bancária, conecta extratos ao balancete de forma ágil e inteligente, precisão e velocidade com controle operacional</p>
             <ul className="space-y-3">
               {['Conciliação automática', 'Integração com balancete', 'IA aplicada às etapas', 'Detecção de inconsistências'].map(t => (
@@ -78,7 +78,7 @@ export default function ProductShowcase() {
                 </div>
 
                 <h3 className="text-sm font-semibold text-primary mb-0.5">O sistema trabalha por você</h3>
-                <p className="text-sm text-muted mb-4">O ISA Concilia identifica correspondências, organiza exceções, sugere classificações e acelera a validação final. Em vez de gastar dias conciliando, sua equipe passa a operar com mais eficiência e foco.</p>
+                <p className="text-sm text-muted mb-4">O ISAConcilia identifica correspondências, organiza exceções, sugere classificações e acelera a validação final. Em vez de gastar dias conciliando, sua equipe passa a operar com mais eficiência e foco.</p>
 
                 <div className="rounded-lg border border-border/50 overflow-x-auto">
                   <table className="w-full min-w-[440px]">

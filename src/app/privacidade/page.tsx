@@ -14,7 +14,7 @@ export default function Privacidade() {
 
             <div className="text-secondary leading-relaxed space-y-0">
               <h2 className="text-xl font-semibold text-primary mt-12 mb-4">1. Introdução</h2>
-              <p className="mb-4">A ISA &mdash; Intelligent Systems for Accounting (&ldquo;ISA&rdquo;, &ldquo;nós&rdquo;) opera a plataforma Isa Concilia. Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e protegemos dados pessoais em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 &mdash; LGPD).</p>
+              <p className="mb-4">A ISA &mdash; Intelligent Systems for Accounting (&ldquo;ISA&rdquo;, &ldquo;nós&rdquo;) opera a plataforma ISAConcilia. Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e protegemos dados pessoais em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 &mdash; LGPD).</p>
               <p className="mb-4">Esta política se aplica a pessoas físicas ou jurídicas, que utilizam a plataforma diretamente, bem como aos representantes, sócios, funcionários e colaboradores de pessoas jurídicas clientes da ISA, cujos dados pessoais sejam tratados em decorrência do uso da plataforma. O uso da plataforma implica aceitação desta Política de Privacidade e dos Termos de Uso, documentos que devem ser lidos em conjunto.</p>
 
               <h2 className="text-xl font-semibold text-primary mt-12 mb-4">2. Dados que Coletamos</h2>
@@ -29,7 +29,7 @@ export default function Privacidade() {
               <h2 className="text-xl font-semibold text-primary mt-12 mb-4">3. Finalidade do Tratamento</h2>
               <p className="mb-3">Utilizamos seus dados pessoais para:</p>
               <ul className="list-disc pl-6 space-y-2 mb-4">
-                <li>Fornecer, operar e manter os serviços da plataforma Isa Concilia.</li>
+                <li>Fornecer, operar e manter os serviços da plataforma ISAConcilia.</li>
                 <li>Processar conciliações bancárias automatizadas conforme solicitado pelo usuário.</li>
                 <li>Melhorar e personalizar a experiência do usuário na plataforma.</li>
                 <li>Aprimorar os algoritmos e modelos de inteligência artificial da ISA, utilizando exclusivamente dados anonimizados e/ou agregados, de forma que não seja possível identificar o usuário ou sua organização.</li>
@@ -90,7 +90,7 @@ export default function Privacidade() {
               <p className="mb-4">Mantemos seus dados pessoais apenas pelo período necessário para cumprir as finalidades descritas nesta política, ou conforme exigido por obrigações legais, regulatórias ou contratuais. Após o término do período de retenção, os dados serão eliminados ou anonimizados de forma segura.</p>
 
               <h2 className="text-xl font-semibold text-primary mt-12 mb-4">9. Cookies e Tecnologias de Rastreamento</h2>
-              <p className="mb-4">A plataforma Isa Concilia pode utilizar cookies e tecnologias similares para melhorar a experiência do usuário, analisar o uso da plataforma e personalizar conteúdo. Você pode gerenciar suas preferências de cookies através das configurações do seu navegador.</p>
+              <p className="mb-4">A plataforma ISAConcilia pode utilizar cookies e tecnologias similares para melhorar a experiência do usuário, analisar o uso da plataforma e personalizar conteúdo. Você pode gerenciar suas preferências de cookies através das configurações do seu navegador.</p>
 
               <h2 className="text-xl font-semibold text-primary mt-12 mb-4">10. Transferência Internacional de Dados</h2>
               <p className="mb-4">Caso seja necessária a transferência internacional de dados pessoais, esta será realizada em conformidade com a LGPD, garantindo nível adequado de proteção através de cláusulas contratuais padrão ou outras salvaguardas previstas em lei.</p>

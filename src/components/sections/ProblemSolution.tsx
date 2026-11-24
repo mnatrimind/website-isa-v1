@@ -45,7 +45,7 @@ export default function ProblemSolution() {
           <div className="relative bg-white rounded-2xl shadow-xl border border-border p-8 overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-green/[0.04] to-transparent" />
             <div className="relative">
-              <h3 className="font-heading text-xl font-bold text-primary mb-6">Com ISA Concilia</h3>
+              <h3 className="font-heading text-xl font-bold text-primary mb-6">Com ISAConcilia</h3>
               <div className="space-y-4">
                 {businessImpact.map(item => (
                   <div key={item} className="flex items-start gap-3">

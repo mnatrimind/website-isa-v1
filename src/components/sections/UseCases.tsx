@@ -10,7 +10,7 @@ export default function UseCases() {
             Muito mais que um sistema contábil
           </h2>
           <p className="text-secondary mt-4 leading-relaxed">
-            O ISA Concilia foi criada para registrar informações e gerar processos com eficiência no menor tempo possível.
+            O ISAConcilia foi criada para registrar informações e gerar processos com eficiência no menor tempo possível.
           </p>
         </div>
 
@@ -27,7 +27,7 @@ export default function UseCases() {
           </div>
 
           <div className="bg-white border border-border rounded-2xl p-8 shadow-sm">
-            <h3 className="font-heading text-xl font-bold text-primary mb-4">Com ISA Concilia</h3>
+            <h3 className="font-heading text-xl font-bold text-primary mb-4">Com ISAConcilia</h3>
             <div className="space-y-4 text-sm">
               <div className="flex items-center justify-between border-b border-border pb-3"><span className="text-secondary">Conciliação</span><span className="font-semibold text-primary">Automatizada</span></div>
               <div className="flex items-center justify-between border-b border-border pb-3"><span className="text-secondary">Velocidade</span><span className="font-semibold text-primary">Rápida</span></div>
@@ -53,7 +53,7 @@ export default function UseCases() {
             </ul>
           </div>
           <div className="rounded-2xl p-8 shadow-sm border border-accent/30" style={{ background: 'linear-gradient(135deg, rgba(37,99,235,0.08), rgba(14,165,233,0.08))' }}>
-            <h4 className="font-heading text-xl font-bold text-primary mb-4">Evoluir com ISA Concilia</h4>
+            <h4 className="font-heading text-xl font-bold text-primary mb-4">Evoluir com ISAConcilia</h4>
             <ul className="space-y-3 text-secondary">
               <li>Automação inteligente</li>
               <li>Mais velocidade e previsibilidade</li>

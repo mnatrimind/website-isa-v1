@@ -14,7 +14,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2.5 mb-2">
-              <Image src="/ISAConcilIA.png" alt="ISA Concilia" width={160} height={46} className="h-9 w-auto object-contain" />
+              <Image src="/ISAConcilIA.png" alt="ISAConcilia" width={160} height={46} className="h-9 w-auto object-contain" />
             </div>
             <p className="text-[#9CA3AF] text-sm mt-2">Automação inteligente para a rotina contábil.</p>
             <p className="text-[#9CA3AF] text-sm mt-4">Brasil</p>

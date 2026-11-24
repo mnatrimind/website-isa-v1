@@ -65,6 +65,22 @@ function formatAmount(price: Price) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: price.currency }).format(price.amount)
 }
 
+function getComparison(plan: Plan, price: Price) {
+  if (price.interval !== 'month' && price.interval !== 'year') return null
+  const months = price.intervalCount * intervalMonths[price.interval]
+  if (months <= 1) return null
+
+  const monthlyPrice = plan.prices
+    .filter(candidate => toPeriod(candidate).key === MONTHLY && candidate.currency.toLowerCase() === price.currency.toLowerCase())
+    .sort((first, second) => first.amount - second.amount)[0]
+  if (!monthlyPrice || monthlyPrice.amount <= 0) return null
+
+  const savings = monthlyPrice.amount * months - price.amount
+  const discount = Math.round(savings / (monthlyPrice.amount * months) * 100)
+  if (savings <= 0 || discount <= 0) return null
+  return { monthlyPrice, savings, discount }
+}
+
 function CheckIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="mt-0.5 h-4 w-4 shrink-0 text-accent">
@@ -182,6 +198,12 @@ export default function Pricing() {
                 <div role="group" aria-label="Período de cobrança" className="mx-auto mb-10 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full border border-border bg-white p-1 shadow-sm">
                   {periods.map(period => {
                     const active = period.key === activePeriod.key
+                    const comparisons = plans.flatMap(plan => plan.prices
+                      .filter(price => toPeriod(price).key === period.key)
+                      .map(price => getComparison(plan, price)))
+                    const discount = comparisons.length > 0 && comparisons.every(comparison => comparison && comparison.discount === comparisons[0]?.discount)
+                      ? comparisons[0]?.discount
+                      : undefined
                     return (
                       <button
                         key={period.key}
@@ -191,6 +213,7 @@ export default function Pricing() {
                         className={`cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-200 ${active ? 'bg-accent text-white shadow-sm' : 'text-secondary hover:bg-surface hover:text-primary'}`}
                       >
                         {period.label}
+                        {discount && <span className="ml-2 rounded-full bg-green/10 px-2 py-0.5 text-xs font-semibold text-green">-{discount}%</span>}
                       </button>
                     )
                   })}
@@ -203,13 +226,44 @@ export default function Pricing() {
                     <div aria-hidden="true" className="h-1.5" style={{ background: cardAccent }} />
                     <div className="flex flex-1 flex-col p-8">
                       <h3 className="font-heading text-xl font-bold text-accent break-words">{plan.name}</h3>
-                      <div className="mt-6 space-y-2">
-                        {prices.map((price, priceIndex) => (
-                          <p key={priceIndex} className="flex flex-wrap items-baseline gap-x-1">
-                            <span className="font-heading text-3xl font-extrabold tracking-tight text-primary">{formatAmount(price)}</span>
-                            <span className="text-secondary">{activePeriod.suffix}</span>
-                          </p>
-                        ))}
+                      <div className="mt-6 space-y-6">
+                        {prices.map((price, priceIndex) => {
+                          const isMonthlyBased = price.interval === 'month' || price.interval === 'year'
+                          const months = price.intervalCount * intervalMonths[price.interval]
+                          const comparison = getComparison(plan, price)
+                          const annualDiscounts = plan.prices
+                            .filter(candidate => toPeriod(candidate).key === 'month:12' && candidate.currency.toLowerCase() === price.currency.toLowerCase())
+                            .map(candidate => getComparison(plan, candidate)?.discount ?? 0)
+                          const annualDiscount = Math.max(0, ...annualDiscounts)
+                          const intervalLabel = intervals[price.interval][price.intervalCount === 1 ? 0 : 1]
+                          return (
+                            <div key={priceIndex} className="space-y-2">
+                              {comparison && (
+                                <p className="text-sm text-muted">
+                                  <span className="line-through">de {formatAmount(comparison.monthlyPrice)}/mês</span>
+                                  <span className="ml-2 rounded-full bg-green/10 px-2 py-0.5 text-xs font-semibold text-green">-{comparison.discount}%</span>
+                                </p>
+                              )}
+                              <p className="flex flex-wrap items-baseline gap-x-1">
+                                <span className="font-heading text-3xl font-extrabold text-primary">{formatAmount({ ...price, amount: isMonthlyBased ? price.amount / months : price.amount })}</span>
+                                <span className="text-secondary">{isMonthlyBased ? '/mês' : activePeriod.suffix}</span>
+                              </p>
+                              {isMonthlyBased && (
+                                <p className="text-sm text-muted">
+                                  {months === 1 ? 'Cobrado mensalmente' : <>Cobrado <strong className="text-secondary">{formatAmount(price)}</strong> a cada {price.intervalCount} {intervalLabel}</>}
+                                </p>
+                              )}
+                              {comparison && (
+                                <p className="rounded border border-green/20 bg-green/10 px-3 py-2 text-sm text-green">
+                                  Você economiza <strong>{formatAmount({ ...price, amount: comparison.savings })}</strong> a cada {price.intervalCount} {intervalLabel}
+                                </p>
+                              )}
+                              {months === 1 && isMonthlyBased && annualDiscount > 0 && (
+                                <p className="rounded border border-accent/20 bg-accent/5 px-3 py-2 text-sm text-accent">Economize até {annualDiscount}% no plano anual</p>
+                              )}
+                            </div>
+                          )
+                        })}
                       </div>
                       <ul className="mt-8 space-y-3 border-t border-border pt-6 text-sm text-secondary">
                         <li className="flex items-start gap-3"><CheckIcon />Até {plan.maxNumberOfUsers.toLocaleString('pt-BR')} {plan.maxNumberOfUsers === 1 ? 'usuário' : 'usuários'}</li>

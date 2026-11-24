@@ -22,7 +22,7 @@ export default function FinalCTA() {
           Menos operação.<br className="hidden sm:block" />Mais resultado.
         </h2>
         <p className="text-white/50 max-w-lg mx-auto mt-4 leading-relaxed">
-          Solicite uma demonstração do ISA Concilia e veja como a automação pode acelerar sua rotina contábil com mais precisão, organização e escala.
+          Solicite uma demonstração do ISAConcilia e veja como a automação pode acelerar sua rotina contábil com mais precisão, organização e escala.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
           <Button size="lg" onClick={() => openDemoModal()}>Agendar demonstração</Button>

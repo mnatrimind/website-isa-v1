@@ -14,11 +14,11 @@ export default function Termos() {
 
             <div className="text-secondary leading-relaxed space-y-0">
               <h2 className="text-xl font-semibold text-primary mt-12 mb-4">1. Aceitação dos Termos</h2>
-              <p className="mb-4">Ao acessar ou utilizar a plataforma Isa Concilia, operada pela ISA &mdash; Intelligent Systems for Accounting (&ldquo;ISA&rdquo;, &ldquo;nós&rdquo;), você declara que leu, compreendeu e concorda com estes Termos de Uso, bem como com quaisquer políticas, aditivos e documentos a eles incorporados, incluindo a Política de Privacidade e eventuais Acordos de Nível de Serviço. Se você não concorda com qualquer parte destes termos, não utilize a plataforma.</p>
+              <p className="mb-4">Ao acessar ou utilizar a plataforma ISAConcilia, operada pela ISA &mdash; Intelligent Systems for Accounting (&ldquo;ISA&rdquo;, &ldquo;nós&rdquo;), você declara que leu, compreendeu e concorda com estes Termos de Uso, bem como com quaisquer políticas, aditivos e documentos a eles incorporados, incluindo a Política de Privacidade e eventuais Acordos de Nível de Serviço. Se você não concorda com qualquer parte destes termos, não utilize a plataforma.</p>
               <p className="mb-4">A utilização da plataforma em nome de uma empresa ou organização implica que você possui autorização para vincular essa entidade a estes termos.</p>
 
               <h2 className="text-xl font-semibold text-primary mt-12 mb-4">2. Descrição do Serviço</h2>
-              <p className="mb-3">O Isa Concilia é uma plataforma de conciliação contábil automatizada que utiliza inteligência artificial para:</p>
+              <p className="mb-3">O ISAConcilia é uma plataforma de conciliação contábil automatizada que utiliza inteligência artificial para:</p>
               <ul className="list-disc pl-6 space-y-2 mb-4">
                 <li>Conectar extratos bancários a balancetes contábeis.</li>
                 <li>Identificar correspondências entre lançamentos de forma automática.</li>
@@ -50,7 +50,7 @@ export default function Termos() {
               </ul>
 
               <h2 className="text-xl font-semibold text-primary mt-12 mb-4">5. Propriedade Intelectual</h2>
-              <p className="mb-4">A plataforma Isa Concilia, incluindo software, código-fonte, algoritmos de inteligência artificial, design, interface, logotipos, marcas e todo o conteúdo produzido pela ISA, é propriedade exclusiva da ISA — Intelligent Systems for Accounting e está protegida pela legislação brasileira de propriedade intelectual.</p>
+              <p className="mb-4">A plataforma ISAConcilia, incluindo software, código-fonte, algoritmos de inteligência artificial, design, interface, logotipos, marcas e todo o conteúdo produzido pela ISA, é propriedade exclusiva da ISA — Intelligent Systems for Accounting e está protegida pela legislação brasileira de propriedade intelectual.</p>
               <p className="mb-4">Nenhum direito de propriedade intelectual é transferido ao usuário pelo uso da plataforma. É concedida ao usuário apenas uma licença limitada, não exclusiva, intransferível e revogável para utilizar a plataforma conforme estes termos.</p>
 
               <h2 className="text-xl font-semibold text-primary mt-12 mb-4">6. Dados do Usuário, Privacidade e Confidencialidade</h2>
@@ -80,7 +80,7 @@ export default function Termos() {
               <p className="mb-4">O usuário reconhece que a plataforma está sujeita a limites de uso definidos no plano contratado, incluindo volume de transações processadas, número de usuários simultâneos e chamadas à API. O uso que exceda esses limites poderá acarretar cobrança adicional ou suspensão temporária do acesso, a critério da ISA, mediante notificação prévia.</p>
 
               <h2 className="text-xl font-semibold text-primary mt-12 mb-4">8. Limitação de Responsabilidade</h2>
-              <p className="mb-4">O Isa Concilia é uma ferramenta de auxílio à conciliação contábil. Os resultados e correspondências geradas pelo sistema são de natureza indicativa e devem ser validados pelo usuário.</p>
+              <p className="mb-4">O ISAConcilia é uma ferramenta de auxílio à conciliação contábil. Os resultados e correspondências geradas pelo sistema são de natureza indicativa e devem ser validados pelo usuário.</p>
               <p className="mb-3">A ISA não se responsabiliza por:</p>
               <ul className="list-disc pl-6 space-y-2 mb-4">
                 <li>Decisões contábeis, fiscais ou financeiras baseadas exclusivamente nos resultados automatizados da plataforma.</li>
