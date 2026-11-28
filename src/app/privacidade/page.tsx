@@ -90,7 +90,7 @@ export default function Privacidade() {
               <p className="mb-4">Mantemos seus dados pessoais apenas pelo período necessário para cumprir as finalidades descritas nesta política, ou conforme exigido por obrigações legais, regulatórias ou contratuais. Após o término do período de retenção, os dados serão eliminados ou anonimizados de forma segura.</p>
 
               <h2 className="text-xl font-semibold text-primary mt-12 mb-4">9. Cookies e Tecnologias de Rastreamento</h2>
-              <p className="mb-4">A plataforma ISAConcilia pode utilizar cookies e tecnologias similares para melhorar a experiência do usuário, analisar o uso da plataforma e personalizar conteúdo. Você pode gerenciar suas preferências de cookies através das configurações do seu navegador.</p>
+              <p className="mb-4">O site ISAConcilia utiliza tecnologias de rastreamento da Meta para medir campanhas de marketing e do Microsoft Clarity para analisar a navegação e as interações dos visitantes. Essas tecnologias são ativadas somente após o consentimento. Você pode aceitar, recusar ou alterar sua escolha a qualquer momento nas preferências de cookies; também pode gerenciar cookies através das configurações do seu navegador.</p>
 
               <h2 className="text-xl font-semibold text-primary mt-12 mb-4">10. Transferência Internacional de Dados</h2>
               <p className="mb-4">Caso seja necessária a transferência internacional de dados pessoais, esta será realizada em conformidade com a LGPD, garantindo nível adequado de proteção através de cláusulas contratuais padrão ou outras salvaguardas previstas em lei.</p>
