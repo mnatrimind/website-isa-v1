@@ -5,7 +5,8 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 
 const PIXEL_ID = '1817244932654946'
-const CONSENT_KEY = 'isa-marketing-consent'
+const CLARITY_ID = 'ziun7mxywj'
+const CONSENT_KEY = 'isa-tracking-consent'
 const CONSENT_EVENT = 'isa-marketing-consent-change'
 const SETTINGS_EVENT = 'isa-cookie-settings'
 
@@ -19,14 +20,18 @@ type PixelFunction = {
   version: string
 }
 
+type ClarityFunction = ((...args: unknown[]) => void) & { q: unknown[][] }
+
 declare global {
   interface Window {
     fbq?: PixelFunction
     _fbq?: PixelFunction
+    clarity?: ClarityFunction
   }
 }
 
 let pixelInitialized = false
+let clarityInitialized = false
 
 function readConsent(): Consent {
   try {
@@ -71,6 +76,22 @@ function initializePixel() {
   pixelInitialized = true
 }
 
+function initializeClarity() {
+  if (clarityInitialized) return
+
+  const clarity = ((...args: unknown[]) => {
+    clarity.q.push(args)
+  }) as ClarityFunction
+  clarity.q = []
+  window.clarity = clarity
+
+  const script = document.createElement('script')
+  script.async = true
+  script.src = `https://www.clarity.ms/tag/${CLARITY_ID}`
+  document.head.appendChild(script)
+  clarityInitialized = true
+}
+
 export default function MarketingConsent() {
   const consent = useSyncExternalStore(subscribeConsent, readConsent, () => 'unanswered' as Consent)
   const pathname = usePathname()
@@ -93,6 +114,7 @@ export default function MarketingConsent() {
     }
 
     initializePixel()
+    initializeClarity()
     const page = `${pathname}?${search}`
     if (lastPage.current !== page) {
       window.fbq?.('trackSingle', PIXEL_ID, 'PageView')
@@ -117,13 +139,13 @@ export default function MarketingConsent() {
     <section aria-label="Preferências de cookies" className="fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-3xl rounded-lg border border-border bg-white p-5 shadow-xl sm:p-6">
       <h2 className="text-base font-bold text-primary">Preferências de cookies</h2>
       <p className="mt-2 text-sm leading-relaxed text-secondary">
-        Usamos cookies de marketing da Meta para medir e melhorar nossas campanhas. Você pode aceitar ou recusar e alterar sua escolha a qualquer momento.{' '}
+        Usamos tecnologias de rastreamento da Meta para marketing e do Microsoft Clarity para analisar o uso do site. Você pode aceitar ou recusar e alterar sua escolha a qualquer momento.{' '}
         <Link href="/privacidade" className="font-medium text-accent underline">Política de privacidade</Link>
       </p>
       {storageError && <p role="alert" className="mt-2 text-sm text-red">Não foi possível salvar sua preferência neste navegador.</p>}
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={() => chooseConsent('accepted')} className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover">Aceitar cookies de marketing</button>
-        <button type="button" onClick={() => chooseConsent('declined')} className="rounded-lg border border-border px-4 py-2 text-sm font-semibold text-primary hover:bg-surface">Recusar cookies de marketing</button>
+        <button type="button" onClick={() => chooseConsent('accepted')} className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover">Aceitar rastreamento</button>
+        <button type="button" onClick={() => chooseConsent('declined')} className="rounded-lg border border-border px-4 py-2 text-sm font-semibold text-primary hover:bg-surface">Recusar rastreamento</button>
         {consent !== 'unanswered' && <button type="button" onClick={() => setSettingsOpen(false)} className="rounded-lg px-4 py-2 text-sm font-medium text-secondary hover:bg-surface">Fechar</button>}
       </div>
     </section>
