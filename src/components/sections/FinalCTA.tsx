@@ -1,8 +1,7 @@
 'use client'
 
 import Container from '@/components/layout/Container'
-import Button from '@/components/ui/Button'
-import { openDemoModal } from '@/lib/constants'
+import { REGISTER_URL } from '@/lib/constants'
 
 export default function FinalCTA() {
   return (
@@ -22,10 +21,12 @@ export default function FinalCTA() {
           Menos operação.<br className="hidden sm:block" />Mais resultado.
         </h2>
         <p className="text-white/50 max-w-lg mx-auto mt-4 leading-relaxed">
-          Solicite uma demonstração do ISAConcilia e veja como a automação pode acelerar sua rotina contábil com mais precisão, organização e escala.
+          Experimente o ISAConcilia gratuitamente e veja como a automação pode acelerar sua rotina contábil com mais precisão, organização e escala.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-          <Button size="lg" onClick={() => openDemoModal()}>Agendar demonstração</Button>
+          <a href={REGISTER_URL} className="inline-flex items-center justify-center rounded-[8px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md px-7 py-3 text-base">
+            Experimente Grátis
+          </a>
           {/* <button onClick={() => window.location.href = 'mailto:contato@isaconcilia.com?subject=Falar%20com%20especialista'} className="inline-flex items-center justify-center rounded-[8px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap border border-white/25 text-white/70 hover:text-white hover:border-white/50 px-7 py-3 text-base">
             Falar com especialista
           </button> */}

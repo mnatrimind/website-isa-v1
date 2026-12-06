@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Container from '@/components/layout/Container'
-import { APP_URL } from '@/lib/constants'
+import { REGISTER_URL } from '@/lib/constants'
 
 type Interval = 'day' | 'week' | 'month' | 'year'
 
@@ -278,7 +278,7 @@ export default function Pricing() {
         </div>
 
         <div className="mt-10 text-center">
-          <a href={`${APP_URL.replace(/\/+$/, '')}/Register`} className="inline-flex items-center justify-center rounded-[8px] bg-accent px-7 py-3 text-base font-medium text-white shadow-sm transition-all duration-200 hover:bg-accent-hover hover:shadow-md">
+          <a href={REGISTER_URL} className="inline-flex items-center justify-center rounded-[8px] bg-accent px-7 py-3 text-base font-medium text-white shadow-sm transition-all duration-200 hover:bg-accent-hover hover:shadow-md">
             Clique aqui para criar a sua conta
           </a>
         </div>

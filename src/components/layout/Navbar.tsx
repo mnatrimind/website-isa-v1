@@ -3,9 +3,8 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { SITE, NAV, APP_URL, scrollTo, openDemoModal } from '@/lib/constants'
+import { NAV, APP_URL, REGISTER_URL, scrollTo } from '@/lib/constants'
 import Container from './Container'
-import Button from '@/components/ui/Button'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -42,7 +41,9 @@ export default function Navbar() {
           <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-[8px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap bg-white text-primary border border-border hover:bg-surface px-4 py-2 text-sm">
             Acessar App
           </a>
-          <Button size="sm" onClick={() => openDemoModal()}>Solicitar demonstração</Button>
+          <a href={REGISTER_URL} className="inline-flex items-center justify-center rounded-[8px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md px-4 py-2 text-sm">
+            Experimente Grátis
+          </a>
         </div>
 
         <button className="md:hidden p-2 -mr-2 cursor-pointer" onClick={() => setOpen(!open)} aria-label="Menu">
@@ -64,7 +65,9 @@ export default function Navbar() {
             Acessar App
           </a>
           <hr className="border-border" />
-          <Button size="lg" className="w-full" onClick={() => { openDemoModal(); setOpen(false) }}>Solicitar demonstração</Button>
+          <a href={REGISTER_URL} onClick={() => setOpen(false)} className="inline-flex items-center justify-center rounded-[8px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md px-7 py-3 text-base w-full">
+            Experimente Grátis
+          </a>
         </Container>
       </div>
     </header>

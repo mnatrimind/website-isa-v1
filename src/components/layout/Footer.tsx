@@ -2,9 +2,8 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { scrollTo, openDemoModal } from '@/lib/constants'
+import { REGISTER_URL, scrollTo } from '@/lib/constants'
 import Container from './Container'
-import Button from '@/components/ui/Button'
 
 export default function Footer() {
   return (
@@ -45,7 +44,9 @@ export default function Footer() {
           {/* CTA */}
           <div>
             <h4 className="text-white text-sm font-semibold mb-4">Comece agora</h4>
-            <Button size="sm" onClick={() => openDemoModal()}>Solicitar demonstração</Button>
+            <a href={REGISTER_URL} className="inline-flex items-center justify-center rounded-[8px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md px-4 py-2 text-sm">
+              Experimente Grátis
+            </a>
           </div>
         </div>
 

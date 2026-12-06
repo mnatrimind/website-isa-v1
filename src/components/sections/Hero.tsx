@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Container from '@/components/layout/Container'
 import Button from '@/components/ui/Button'
-import { openDemoModal } from '@/lib/constants'
+import { REGISTER_URL, openDemoModal } from '@/lib/constants'
 
 export default function Hero() {
   return (
@@ -40,7 +40,9 @@ export default function Hero() {
               Conecte extratos bancários ao balancete contábil, identifique correspondências automaticamente e reduza drasticamente o trabalho manual. A IA chegou à sua rotina contábil.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row gap-4 entrance d4">
-              <Button size="lg" onClick={() => openDemoModal()}>Solicite demonstração</Button>
+              <a href={REGISTER_URL} className="inline-flex items-center justify-center rounded-[8px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md px-7 py-3 text-base">
+                Experimente Grátis
+              </a>
               <Button variant="secondary" size="lg" onClick={() => openDemoModal()}>Fale com Especialista</Button>
             </div>
             <p className="mt-3 flex items-center gap-2 text-sm text-secondary entrance d4">
